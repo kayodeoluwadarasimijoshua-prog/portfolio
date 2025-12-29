@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App | Kayode Joshua Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .todo-container {
+            background: white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .todo-item {
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .todo-item.removing {
+            animation: slideOut 0.3s ease forwards;
+        }
+        
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(20px); }
+        }
+        
+        .checkbox:checked + .task-text {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 relative overflow-hidden min-h-screen">
+    <!-- Background Blobs -->
+    <div class="blob w-96 h-96 bg-pink-400 -top-48 -left-48 fixed"></div>
+    <div class="blob w-80 h-80 bg-blue-400 bottom-20 -right-20 fixed" style="animation-delay: -4s;"></div>
+    
+    <!-- Header -->
+    <header class="w-full max-w-lg mb-8 text-center relative z-10">
+        <a href="index.html" class="inline-flex items-center text-white/80 hover:text-white transition mb-4">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Portfolio
+        </a>
+        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">
+            <i class="fas fa-tasks mr-3"></i>To-Do List App
+        </h1>
+        <p class="text-white/80">Built with JavaScript by <span class="font-semibold">Kayode Joshua</span></p>
+    </header>
+    
+    <!-- To-Do App -->
+    <div class="todo-container rounded-3xl p-6 md:p-8 w-full max-w-lg relative z-10">
+        <!-- Input Section -->
+        <div class="flex gap-3 mb-6">
+            <input 
+                type="text" 
+                id="todoInput" 
+                placeholder="Add a new task..." 
+                class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition"
+                onkeypress="if(event.key === 'Enter') addTodo()"
+            >
+            <button 
+                onclick="addTodo()" 
+                class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition"
+            >
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+        
+        <!-- Filter Tabs -->
+        <div class="flex gap-2 mb-6 bg-gray-100 p-1 rounded-xl">
+            <button onclick="setFilter('all')" id="filterAll" class="filter-btn flex-1 py-2 px-4 rounded-lg text-sm font-medium transition bg-white shadow text-purple-600">All</button>
+            <button onclick="setFilter('active')" id="filterActive" class="filter-btn flex-1 py-2 px-4 rounded-lg text-sm font-medium transition text-gray-500 hover:text-gray-700">Active</button>
+            <button onclick="setFilter('completed')" id="filterCompleted" class="filter-btn flex-1 py-2 px-4 rounded-lg text-sm font-medium transition text-gray-500 hover:text-gray-700">Completed</button>
+        </div>
+        
+        <!-- Todo List -->
+        <div id="todoList" class="space-y-3 mb-6 max-h-96 overflow-y-auto">
+            <!-- Tasks will be added here -->
+        </div>
+        
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-12 hidden">
+            <i class="fas fa-clipboard-list text-gray-300 text-6xl mb-4"></i>
+            <p class="text-gray-400">No tasks yet. Add one above!</p>
+        </div>
+        
+        <!-- Footer Stats -->
+        <div class="flex justify-between items-center pt-4 border-t border-gray-200">
+            <span id="taskCount" class="text-gray-500 text-sm">0 tasks remaining</span>
+            <button onclick="clearCompleted()" class="text-red-500 hover:text-red-600 text-sm font-medium transition">
+                <i class="fas fa-trash-alt mr-1"></i> Clear Completed
+            </button>
+        </div>
+    </div>
+    
+    <!-- Features -->
+    <div class="mt-8 max-w-lg w-full relative z-10">
+        <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+                <i class="fas fa-save text-white text-2xl mb-2"></i>
+                <p class="text-white/80 text-xs">Auto Save</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+                <i class="fas fa-filter text-white text-2xl mb-2"></i>
+                <p class="text-white/80 text-xs">Filter Tasks</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+                <i class="fas fa-mobile-alt text-white text-2xl mb-2"></i>
+                <p class="text-white/80 text-xs">Responsive</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-white/60 text-sm relative z-10">
+        <p>© 2026 <a href="index.html" class="text-white hover:underline">Kayode Joshua</a>. All rights reserved.</p>
+        <p class="mt-2">
+            <a href="https://wa.me/2348129391626" target="_blank" class="hover:text-white transition">
+                <i class="fab fa-whatsapp mr-1"></i> Hire me for your project
+            </a>
+        </p>
+    </footer>
+
+    <script>
+        // Todo State
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+        let currentFilter = 'all';
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTodos();
+        });
+        
+        // Add Todo
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+            
+            if (text === '') return;
+            
+            const todo = {
+                id: Date.now(),
+                text: text,
+                completed: false,
+                createdAt: new Date().toISOString()
+            };
+            
+            todos.unshift(todo);
+            saveTodos();
+            renderTodos();
+            input.value = '';
+        }
+        
+        // Toggle Todo
+        function toggleTodo(id) {
+            todos = todos.map(todo => 
+                todo.id === id ? { ...todo, completed: !todo.completed } : todo
+            );
+            saveTodos();
+            renderTodos();
+        }
+        
+        // Delete Todo
+        function deleteTodo(id) {
+            const element = document.querySelector(`[data-id="${id}"]`);
+            element.classList.add('removing');
+            
+            setTimeout(() => {
+                todos = todos.filter(todo => todo.id !== id);
+                saveTodos();
+                renderTodos();
+            }, 300);
+        }
+        
+        // Set Filter
+        function setFilter(filter) {
+            currentFilter = filter;
+            
+            // Update button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'shadow', 'text-purple-600');
+                btn.classList.add('text-gray-500');
+            });
+            
+            const activeBtn = document.getElementById(`filter${filter.charAt(0).toUpperCase() + filter.slice(1)}`);
+            activeBtn.classList.add('bg-white', 'shadow', 'text-purple-600');
+            activeBtn.classList.remove('text-gray-500');
+            
+            renderTodos();
+        }
+        
+        // Clear Completed
+        function clearCompleted() {
+            todos = todos.filter(todo => !todo.completed);
+            saveTodos();
+            renderTodos();
+        }
+        
+        // Save to Local Storage
+        function saveTodos() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+        
+        // Render Todos
+        function renderTodos() {
+            const todoList = document.getElementById('todoList');
+            const emptyState = document.getElementById('emptyState');
+            const taskCount = document.getElementById('taskCount');
+            
+            // Filter todos
+            let filteredTodos = todos;
+            if (currentFilter === 'active') {
+                filteredTodos = todos.filter(todo => !todo.completed);
+            } else if (currentFilter === 'completed') {
+                filteredTodos = todos.filter(todo => todo.completed);
+            }
+            
+            // Show/hide empty state
+            if (filteredTodos.length === 0) {
+                emptyState.classList.remove('hidden');
+                todoList.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                todoList.classList.remove('hidden');
+            }
+            
+            // Render list
+            todoList.innerHTML = filteredTodos.map(todo => `
+                <div class="todo-item flex items-center gap-3 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition group" data-id="${todo.id}">
+                    <input 
+                        type="checkbox" 
+                        ${todo.completed ? 'checked' : ''} 
+                        onchange="toggleTodo(${todo.id})"
+                        class="checkbox w-5 h-5 rounded-full border-2 border-purple-500 text-purple-600 focus:ring-purple-500 cursor-pointer"
+                    >
+                    <span class="task-text flex-1 ${todo.completed ? 'line-through text-gray-400' : 'text-gray-700'}">${escapeHtml(todo.text)}</span>
+                    <button 
+                        onclick="deleteTodo(${todo.id})"
+                        class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition"
+                    >
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+            
+            // Update count
+            const activeTasks = todos.filter(todo => !todo.completed).length;
+            taskCount.textContent = `${activeTasks} task${activeTasks !== 1 ? 's' : ''} remaining`;
+        }
+        
+        // Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Game | Kayode Joshua Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%, #ef4444 100%);
+            min-height: 100vh;
+        }
+        
+        .game-container {
+            background: white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .cell {
+            transition: all 0.2s ease;
+        }
+        
+        .cell:hover:not(.taken) {
+            background-color: #f3f4f6;
+            transform: scale(1.05);
+        }
+        
+        .cell.taken {
+            cursor: not-allowed;
+        }
+        
+        .cell .x {
+            color: #3b82f6;
+        }
+        
+        .cell .o {
+            color: #ec4899;
+        }
+        
+        @keyframes pop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .pop {
+            animation: pop 0.3s ease;
+        }
+        
+        @keyframes winner {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .winner-cell {
+            animation: winner 0.5s ease infinite;
+            background-color: #fef3c7 !important;
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center p-3 relative overflow-x-hidden min-h-screen">
+    <!-- Background Blobs -->
+    <div class="blob w-96 h-96 bg-yellow-400 -top-48 -left-48 fixed"></div>
+    <div class="blob w-80 h-80 bg-purple-400 bottom-20 -right-20 fixed" style="animation-delay: -4s;"></div>
+    
+    <!-- Header -->
+    <header class="w-full max-w-md mb-4 text-center relative z-10">
+        <a href="index.html" class="inline-flex items-center text-white/80 hover:text-white transition mb-2 text-sm">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Portfolio
+        </a>
+        <h1 class="text-2xl md:text-3xl font-bold text-white mb-1">
+            <i class="fas fa-gamepad mr-2"></i>Tic-Tac-Toe
+        </h1>
+        <p class="text-white/80 text-sm">Built with JavaScript by <span class="font-semibold">Kayode Joshua</span></p>
+    </header>
+    
+    <!-- Game Container -->
+    <div class="game-container rounded-3xl p-4 md:p-6 w-full max-w-sm relative z-10">
+        <!-- Player Turn / Status -->
+        <div id="status" class="text-center mb-3">
+            <p class="text-gray-600 text-sm">Current Turn:</p>
+            <p id="currentPlayer" class="text-2xl font-bold text-blue-500">Player X</p>
+        </div>
+        
+        <!-- Game Mode Selection -->
+        <div id="modeSelection" class="mb-3">
+            <div class="flex gap-2">
+                <button onclick="setMode('pvp')" id="pvpBtn" class="flex-1 py-2 px-3 rounded-xl text-sm font-medium transition bg-gradient-to-r from-blue-500 to-purple-500 text-white">
+                    <i class="fas fa-user-friends mr-1"></i> 2 Players
+                </button>
+                <button onclick="setMode('ai')" id="aiBtn" class="flex-1 py-2 px-3 rounded-xl text-sm font-medium transition bg-gray-200 text-gray-700 hover:bg-gray-300">
+                    <i class="fas fa-robot mr-1"></i> vs AI
+                </button>
+            </div>
+        </div>
+        
+        <!-- Score Board -->
+        <div class="grid grid-cols-3 gap-2 mb-3">
+            <div class="bg-blue-100 rounded-xl p-2 text-center">
+                <p class="text-blue-600 font-bold text-xl" id="xScore">0</p>
+                <p class="text-blue-600 text-xs">Player X</p>
+            </div>
+            <div class="bg-gray-100 rounded-xl p-2 text-center">
+                <p class="text-gray-600 font-bold text-xl" id="ties">0</p>
+                <p class="text-gray-600 text-xs">Ties</p>
+            </div>
+            <div class="bg-pink-100 rounded-xl p-2 text-center">
+                <p class="text-pink-600 font-bold text-xl" id="oScore">0</p>
+                <p class="text-pink-600 text-xs" id="oLabel">Player O</p>
+            </div>
+        </div>
+        
+        <!-- Game Board -->
+        <div id="board" class="grid grid-cols-3 gap-2 mb-3">
+            <button onclick="makeMove(0)" class="cell aspect-square bg-gray-100 rounded-xl text-4xl font-bold flex items-center justify-center" data-index="0"></button>
+            <button onclick="makeMove(1)" class="cell aspect-square bg-gray-100 rounded-xl text-4xl font-bold flex items-center justify-center" data-index="1"></button>
+            <button onclick="makeMove(2)" class="cell aspect-square bg-gray-100 rounded-xl text-4xl font-bold flex items-center justify-center" data-index="2"></button>
+            <button onclick="makeMove(3)" class="cell aspect-square bg-gray-100 rounded-xl text-4xl font-bold flex items-center justify-center" data-index="3"></button>
+            <button onclick="makeMove(4)" class="cell aspect-square bg-gray-100 rounded-xl text-4xl font-bold flex items-center justify-center" data-index="4"></button>
+            <button onclick="makeMove(5)" class="cell aspect-square bg-gray-100 rounded-xl text-4xl font-bold flex items-center justify-center" data-index="5"></button>
+            <button onclick="makeMove(6)" class="cell aspect-square bg-gray-100 rounded-xl text-4xl font-bold flex items-center justify-center" data-index="6"></button>
+            <button onclick="makeMove(7)" class="cell aspect-square bg-gray-100 rounded-xl text-4xl font-bold flex items-center justify-center" data-index="7"></button>
+            <button onclick="makeMove(8)" class="cell aspect-square bg-gray-100 rounded-xl text-4xl font-bold flex items-center justify-center" data-index="8"></button>
+        </div>
+        
+        <!-- Controls -->
+        <div class="flex gap-2">
+            <button onclick="resetGame()" class="flex-1 bg-gradient-to-r from-pink-500 to-rose-500 text-white py-2 rounded-xl text-sm font-semibold hover:opacity-90 transition">
+                <i class="fas fa-redo mr-1"></i> New Game
+            </button>
+            <button onclick="resetScores()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-gray-300 transition">
+                <i class="fas fa-trash mr-1"></i> Reset
+            </button>
+        </div>
+    </div>
+    
+    <!-- Winner Modal -->
+    <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 text-center max-w-sm mx-4 transform transition-all">
+            <div id="winnerIcon" class="text-7xl mb-4">🎉</div>
+            <h2 id="winnerText" class="text-2xl font-bold text-gray-800 mb-4">Player X Wins!</h2>
+            <button onclick="closeModal()" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-8 py-3 rounded-full font-semibold hover:opacity-90 transition">
+                Play Again
+            </button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="mt-4 text-center text-white/60 text-xs relative z-10">
+        <p>© 2026 <a href="index.html" class="text-white hover:underline">Kayode Joshua</a>. All rights reserved.</p>
+        <p class="mt-1">
+            <a href="https://wa.me/2348129391626" target="_blank" class="hover:text-white transition">
+                <i class="fab fa-whatsapp mr-1"></i> Hire me for your project
+            </a>
+        </p>
+    </footer>
+
+    <script>
+        // Game State
+        let board = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActive = true;
+        let gameMode = 'pvp'; // 'pvp' or 'ai'
+        let scores = { X: 0, O: 0, ties: 0 };
+        
+        // Winning Combinations
+        const winPatterns = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+            [0, 4, 8], [2, 4, 6]              // Diagonals
+        ];
+        
+        // Set Game Mode
+        function setMode(mode) {
+            gameMode = mode;
+            
+            document.getElementById('pvpBtn').classList.remove('bg-gradient-to-r', 'from-blue-500', 'to-purple-500', 'text-white');
+            document.getElementById('pvpBtn').classList.add('bg-gray-200', 'text-gray-700');
+            document.getElementById('aiBtn').classList.remove('bg-gradient-to-r', 'from-blue-500', 'to-purple-500', 'text-white');
+            document.getElementById('aiBtn').classList.add('bg-gray-200', 'text-gray-700');
+            
+            if (mode === 'pvp') {
+                document.getElementById('pvpBtn').classList.remove('bg-gray-200', 'text-gray-700');
+                document.getElementById('pvpBtn').classList.add('bg-gradient-to-r', 'from-blue-500', 'to-purple-500', 'text-white');
+                document.getElementById('oLabel').textContent = 'Player O';
+            } else {
+                document.getElementById('aiBtn').classList.remove('bg-gray-200', 'text-gray-700');
+                document.getElementById('aiBtn').classList.add('bg-gradient-to-r', 'from-blue-500', 'to-purple-500', 'text-white');
+                document.getElementById('oLabel').textContent = 'AI';
+            }
+            
+            resetGame();
+        }
+        
+        // Make Move
+        function makeMove(index) {
+            if (board[index] !== '' || !gameActive) return;
+            if (gameMode === 'ai' && currentPlayer === 'O') return;
+            
+            placeMark(index, currentPlayer);
+            
+            if (checkWin(currentPlayer)) {
+                endGame(currentPlayer);
+                return;
+            }
+            
+            if (checkTie()) {
+                endGame('tie');
+                return;
+            }
+            
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            updateStatus();
+            
+            if (gameMode === 'ai' && currentPlayer === 'O' && gameActive) {
+                setTimeout(aiMove, 500);
+            }
+        }
+        
+        // Place Mark
+        function placeMark(index, player) {
+            board[index] = player;
+            const cell = document.querySelector(`[data-index="${index}"]`);
+            cell.innerHTML = `<span class="${player.toLowerCase()} pop">${player}</span>`;
+            cell.classList.add('taken');
+        }
+        
+        // AI Move (Minimax Algorithm)
+        function aiMove() {
+            if (!gameActive) return;
+            
+            let bestScore = -Infinity;
+            let bestMove;
+            
+            for (let i = 0; i < 9; i++) {
+                if (board[i] === '') {
+                    board[i] = 'O';
+                    let score = minimax(board, 0, false);
+                    board[i] = '';
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestMove = i;
+                    }
+                }
+            }
+            
+            placeMark(bestMove, 'O');
+            
+            if (checkWin('O')) {
+                endGame('O');
+                return;
+            }
+            
+            if (checkTie()) {
+                endGame('tie');
+                return;
+            }
+            
+            currentPlayer = 'X';
+            updateStatus();
+        }
+        
+        // Minimax Algorithm
+        function minimax(board, depth, isMaximizing) {
+            if (checkWinFor('O')) return 10 - depth;
+            if (checkWinFor('X')) return depth - 10;
+            if (checkTie()) return 0;
+            
+            if (isMaximizing) {
+                let bestScore = -Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (board[i] === '') {
+                        board[i] = 'O';
+                        let score = minimax(board, depth + 1, false);
+                        board[i] = '';
+                        bestScore = Math.max(score, bestScore);
+                    }
+                }
+                return bestScore;
+            } else {
+                let bestScore = Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (board[i] === '') {
+                        board[i] = 'X';
+                        let score = minimax(board, depth + 1, true);
+                        board[i] = '';
+                        bestScore = Math.min(score, bestScore);
+                    }
+                }
+                return bestScore;
+            }
+        }
+        
+        // Check Win
+        function checkWin(player) {
+            return winPatterns.some(pattern => {
+                if (pattern.every(index => board[index] === player)) {
+                    highlightWin(pattern);
+                    return true;
+                }
+                return false;
+            });
+        }
+        
+        // Check Win For (without highlighting)
+        function checkWinFor(player) {
+            return winPatterns.some(pattern => 
+                pattern.every(index => board[index] === player)
+            );
+        }
+        
+        // Check Tie
+        function checkTie() {
+            return board.every(cell => cell !== '');
+        }
+        
+        // Highlight Winning Cells
+        function highlightWin(pattern) {
+            pattern.forEach(index => {
+                document.querySelector(`[data-index="${index}"]`).classList.add('winner-cell');
+            });
+        }
+        
+        // End Game
+        function endGame(result) {
+            gameActive = false;
+            
+            if (result === 'tie') {
+                scores.ties++;
+                document.getElementById('ties').textContent = scores.ties;
+                showModal('🤝', "It's a Tie!");
+            } else {
+                scores[result]++;
+                document.getElementById(`${result.toLowerCase()}Score`).textContent = scores[result];
+                const winner = gameMode === 'ai' && result === 'O' ? 'AI' : `Player ${result}`;
+                showModal(result === 'X' ? '🎉' : '🤖', `${winner} Wins!`);
+            }
+        }
+        
+        // Show Modal
+        function showModal(icon, text) {
+            document.getElementById('winnerIcon').textContent = icon;
+            document.getElementById('winnerText').textContent = text;
+            document.getElementById('winnerModal').classList.remove('hidden');
+            document.getElementById('winnerModal').classList.add('flex');
+        }
+        
+        // Close Modal
+        function closeModal() {
+            document.getElementById('winnerModal').classList.add('hidden');
+            document.getElementById('winnerModal').classList.remove('flex');
+            resetGame();
+        }
+        
+        // Update Status
+        function updateStatus() {
+            const playerText = gameMode === 'ai' && currentPlayer === 'O' ? 'AI' : `Player ${currentPlayer}`;
+            document.getElementById('currentPlayer').textContent = playerText;
+            document.getElementById('currentPlayer').className = `text-3xl font-bold ${currentPlayer === 'X' ? 'text-blue-500' : 'text-pink-500'}`;
+        }
+        
+        // Reset Game
+        function resetGame() {
+            board = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            
+            document.querySelectorAll('.cell').forEach(cell => {
+                cell.innerHTML = '';
+                cell.classList.remove('taken', 'winner-cell');
+            });
+            
+            updateStatus();
+        }
+        
+        // Reset Scores
+        function resetScores() {
+            scores = { X: 0, O: 0, ties: 0 };
+            document.getElementById('xScore').textContent = '0';
+            document.getElementById('oScore').textContent = '0';
+            document.getElementById('ties').textContent = '0';
+            resetGame();
+        }
+    </script>
+</body>
+</html>

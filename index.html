@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayode Joshua | Creative Professional</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold gradient-text">KJoshua</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="nav-link text-gray-600 hover:text-gray-900 transition">About</a>
+                <a href="#services" class="nav-link text-gray-600 hover:text-gray-900 transition">Services</a>
+                <a href="#portfolio" class="nav-link text-gray-600 hover:text-gray-900 transition">Portfolio</a>
+                <a href="#testimonials" class="nav-link text-gray-600 hover:text-gray-900 transition">Testimonials</a>
+                <a href="#pricing" class="nav-link text-gray-600 hover:text-gray-900 transition">Pricing</a>
+                <a href="#contact" class="nav-link text-gray-600 hover:text-gray-900 transition">Contact</a>
+            </div>
+            <a href="#contact" class="hidden md:block gradient-bg text-white px-6 py-2 rounded-full font-medium hover:opacity-90 transition">Hire Me</a>
+            <button id="mobileMenuBtn" class="md:hidden text-gray-600">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#about" class="block text-gray-600 hover:text-gray-900">About</a>
+                <a href="#services" class="block text-gray-600 hover:text-gray-900">Services</a>
+                <a href="#portfolio" class="block text-gray-600 hover:text-gray-900">Portfolio</a>
+                <a href="#testimonials" class="block text-gray-600 hover:text-gray-900">Testimonials</a>
+                <a href="#pricing" class="block text-gray-600 hover:text-gray-900">Pricing</a>
+                <a href="#contact" class="block text-gray-600 hover:text-gray-900">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center relative overflow-hidden bg-gradient-to-br from-gray-50 to-purple-50">
+        <div class="blob w-96 h-96 bg-purple-300 top-20 -left-48"></div>
+        <div class="blob w-80 h-80 bg-blue-300 bottom-20 right-10" style="animation-delay: -4s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="fade-in">
+                <p class="text-purple-600 font-semibold mb-4 tracking-wide">👋 Hello, I'm</p>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    Kayode <span class="gradient-text">Joshua</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    A passionate <strong>Creative Professional</strong> specializing in web development, graphics design, and digital solutions that help businesses grow and succeed.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#portfolio" class="gradient-bg text-white px-8 py-4 rounded-full font-semibold hover:opacity-90 transition shadow-lg shadow-purple-300">
+                        View My Work <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#contact" class="bg-white text-gray-800 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition border border-gray-200">
+                        Get In Touch
+                    </a>
+                </div>
+                <div class="flex items-center gap-6 mt-10">
+                    <div class="text-center">
+                        <p class="text-3xl font-bold gradient-text">50+</p>
+                        <p class="text-gray-500 text-sm">Projects Done</p>
+                    </div>
+                    <div class="w-px h-12 bg-gray-300"></div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold gradient-text">30+</p>
+                        <p class="text-gray-500 text-sm">Happy Clients</p>
+                    </div>
+                    <div class="w-px h-12 bg-gray-300"></div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold gradient-text">5+</p>
+                        <p class="text-gray-500 text-sm">Years Exp.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="fade-in flex justify-center">
+                <div class="relative">
+                    <div class="w-80 h-80 md:w-96 md:h-96 rounded-full gradient-bg p-2">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" 
+                             alt="John Smith" 
+                             class="w-full h-full rounded-full object-cover border-4 border-white">
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-xl p-4 animate-bounce">
+                        <i class="fas fa-code text-purple-600 text-2xl"></i>
+                    </div>
+                    <div class="absolute -top-4 -left-4 bg-white rounded-2xl shadow-xl p-4" style="animation: float 3s ease-in-out infinite;">
+                        <i class="fas fa-palette text-blue-500 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop" 
+                         alt="Working" 
+                         class="rounded-2xl shadow-2xl">
+                </div>
+                <div class="fade-in">
+                    <p class="text-purple-600 font-semibold mb-2">ABOUT ME</p>
+                    <h2 class="text-4xl font-bold mb-6">Turning Ideas Into <span class="gradient-text">Digital Reality</span></h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        With over 5 years of experience in the digital industry, I've had the privilege of working with startups, agencies, and established businesses to create impactful digital solutions.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        My approach combines creativity with technical expertise to deliver results that not only look great but also drive real business growth. I believe in building lasting relationships with my clients.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span>Web Development</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span>Graphics Design</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span>UI/UX Design</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span>Brand Strategy</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center gradient-bg text-white px-6 py-3 rounded-full font-medium hover:opacity-90 transition">
+                        Let's Work Together <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-purple-600 font-semibold mb-2">WHAT I DO</p>
+                <h2 class="text-4xl font-bold mb-4">Services I <span class="gradient-text">Offer</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">I provide comprehensive digital solutions tailored to your unique business needs</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="fade-in card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Web Development</h3>
+                    <p class="text-gray-600 mb-4">Custom websites and web applications built with modern technologies for optimal performance.</p>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Responsive Design</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Fast Loading Speed</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>SEO Optimized</li>
+                    </ul>
+                </div>
+                
+                <div class="fade-in card-hover bg-white p-8 rounded-2xl shadow-lg" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-palette text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">UI/UX Design</h3>
+                    <p class="text-gray-600 mb-4">Beautiful, user-centered designs that enhance user experience and drive conversions.</p>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>User Research</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Wireframing</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Prototyping</li>
+                    </ul>
+                </div>
+                
+                <div class="fade-in card-hover bg-white p-8 rounded-2xl shadow-lg" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bullhorn text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Digital Marketing</h3>
+                    <p class="text-gray-600 mb-4">Strategic marketing solutions to boost your online presence and reach your target audience.</p>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>SEO Strategy</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Social Media</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Content Strategy</li>
+                    </ul>
+                </div>
+                
+                <div class="fade-in card-hover bg-white p-8 rounded-2xl shadow-lg" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Graphics Design</h3>
+                    <p class="text-gray-600 mb-4">Eye-catching visuals and brand assets that communicate your message effectively.</p>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Logo Design</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Flyers & Banners</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Social Media Graphics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-purple-600 font-semibold mb-2">MY WORK</p>
+                <h2 class="text-4xl font-bold mb-4">Featured <span class="gradient-text">Projects</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">A selection of my recent work that showcases my skills and expertise</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Calculator App -->
+                <div class="fade-in card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="w-full h-56 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center p-6">
+                        <div class="bg-gray-700 rounded-2xl p-4 w-48 shadow-2xl">
+                            <div class="bg-gray-900 rounded-lg p-3 mb-3 text-right text-green-400 font-mono text-2xl">1,234</div>
+                            <div class="grid grid-cols-4 gap-2">
+                                <div class="bg-gray-600 rounded p-2 text-center text-white text-sm">C</div>
+                                <div class="bg-gray-600 rounded p-2 text-center text-white text-sm">±</div>
+                                <div class="bg-gray-600 rounded p-2 text-center text-white text-sm">%</div>
+                                <div class="bg-orange-500 rounded p-2 text-center text-white text-sm">÷</div>
+                                <div class="bg-gray-500 rounded p-2 text-center text-white text-sm">7</div>
+                                <div class="bg-gray-500 rounded p-2 text-center text-white text-sm">8</div>
+                                <div class="bg-gray-500 rounded p-2 text-center text-white text-sm">9</div>
+                                <div class="bg-orange-500 rounded p-2 text-center text-white text-sm">×</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Calculator App</h3>
+                        <p class="text-gray-500 text-sm mb-4">JavaScript & CSS Grid</p>
+                        <a href="calculator.html" class="inline-flex items-center gradient-bg text-white px-5 py-2 rounded-full text-sm font-medium hover:opacity-90 transition">
+                            <i class="fas fa-play mr-2"></i> Try It Live
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- To-Do List App -->
+                <div class="fade-in card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="w-full h-56 bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center p-6">
+                        <div class="bg-white rounded-2xl p-4 w-52 shadow-2xl">
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center"><i class="fas fa-tasks text-purple-500 mr-2"></i>My Tasks</h4>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2 text-sm">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                    <span class="line-through text-gray-400">Design mockups</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-sm">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                    <span class="line-through text-gray-400">Code review</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-sm">
+                                    <i class="far fa-circle text-gray-300"></i>
+                                    <span class="text-gray-700">Build API</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">To-Do List App</h3>
+                        <p class="text-gray-500 text-sm mb-4">React & Local Storage</p>
+                        <a href="todo.html" class="inline-flex items-center bg-purple-600 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-purple-700 transition">
+                            <i class="fas fa-play mr-2"></i> Try It Live
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quiz Game -->
+                <div class="fade-in card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="w-full h-56 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center p-6">
+                        <div class="bg-white rounded-2xl p-4 w-52 shadow-2xl">
+                            <div class="text-center mb-3">
+                                <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold">Question 5/10</span>
+                            </div>
+                            <p class="text-gray-800 text-sm font-medium mb-3">What is the capital of France?</p>
+                            <div class="space-y-2">
+                                <div class="bg-gray-100 rounded-lg p-2 text-xs text-gray-700">A. London</div>
+                                <div class="bg-green-500 rounded-lg p-2 text-xs text-white">B. Paris ✓</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Quiz Game</h3>
+                        <p class="text-gray-500 text-sm mb-4">JavaScript & Trivia API</p>
+                        <a href="quiz.html" class="inline-flex items-center bg-orange-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-orange-600 transition">
+                            <i class="fas fa-play mr-2"></i> Try It Live
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Weather App -->
+                <div class="fade-in card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="w-full h-56 bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center p-6">
+                        <div class="bg-white/20 backdrop-blur rounded-2xl p-5 w-52 text-white text-center">
+                            <p class="text-sm opacity-80">Lagos, Nigeria</p>
+                            <i class="fas fa-sun text-yellow-300 text-5xl my-3"></i>
+                            <p class="text-4xl font-bold">28°C</p>
+                            <p class="text-sm opacity-80 mt-1">Sunny</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Weather App</h3>
+                        <p class="text-gray-500 text-sm mb-4">API Integration & Geolocation</p>
+                        <a href="weather.html" class="inline-flex items-center bg-cyan-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-cyan-600 transition">
+                            <i class="fas fa-play mr-2"></i> Try It Live
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Tic-Tac-Toe Game -->
+                <div class="fade-in card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="w-full h-56 bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center p-6">
+                        <div class="bg-white rounded-2xl p-4 shadow-2xl">
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-2xl font-bold text-blue-500">X</div>
+                                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-2xl font-bold text-rose-500">O</div>
+                                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-2xl font-bold text-blue-500">X</div>
+                                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-2xl font-bold text-rose-500">O</div>
+                                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-2xl font-bold text-blue-500">X</div>
+                                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-2xl font-bold"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Tic-Tac-Toe Game</h3>
+                        <p class="text-gray-500 text-sm mb-4">JavaScript Game Logic</p>
+                        <a href="tictactoe.html" class="inline-flex items-center bg-rose-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-rose-600 transition">
+                            <i class="fas fa-play mr-2"></i> Try It Live
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Expense Tracker -->
+                <div class="fade-in card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="w-full h-56 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center p-6">
+                        <div class="bg-white rounded-2xl p-4 w-52 shadow-2xl">
+                            <h4 class="font-bold text-gray-800 mb-2 text-sm"><i class="fas fa-wallet text-emerald-500 mr-2"></i>Expense Tracker</h4>
+                            <div class="bg-emerald-50 rounded-lg p-3 mb-3 text-center">
+                                <p class="text-xs text-gray-500">Total Balance</p>
+                                <p class="text-xl font-bold text-emerald-600">₦245,000</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="flex items-center"><i class="fas fa-arrow-down text-green-500 mr-1"></i>Income</span>
+                                    <span class="text-green-600">+₦50,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Expense Tracker</h3>
+                        <p class="text-gray-500 text-sm mb-4">React & Chart.js</p>
+                        <a href="expense.html" class="inline-flex items-center bg-emerald-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-emerald-600 transition">
+                            <i class="fas fa-play mr-2"></i> Try It Live
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-gradient-to-br from-purple-900 to-indigo-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-purple-300 font-semibold mb-2">TESTIMONIALS</p>
+                <h2 class="text-4xl font-bold mb-4">What Clients <span class="text-purple-300">Say</span></h2>
+                <p class="text-purple-200 max-w-2xl mx-auto">Don't just take my word for it - hear from some of my satisfied clients</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="fade-in bg-white/10 backdrop-blur-sm p-8 rounded-2xl">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-purple-100 mb-6 italic">"Joshua delivered an exceptional website that exceeded our expectations. His attention to detail and understanding of our brand was impressive."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" 
+                             alt="Client" 
+                             class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <p class="font-semibold">Sarah Johnson</p>
+                            <p class="text-purple-300 text-sm">CEO, TechStart</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in bg-white/10 backdrop-blur-sm p-8 rounded-2xl">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-purple-100 mb-6 italic">"Working with Joshua was a game-changer for our business. Our new e-commerce platform increased sales by 150% in the first month!"</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" 
+                             alt="Client" 
+                             class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <p class="font-semibold">Michael Chen</p>
+                            <p class="text-purple-300 text-sm">Founder, ShopWave</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in bg-white/10 backdrop-blur-sm p-8 rounded-2xl">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-purple-100 mb-6 italic">"Professional, creative, and always on time. Joshua transformed our outdated website into a modern, user-friendly platform."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" 
+                             alt="Client" 
+                             class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <p class="font-semibold">Emily Davis</p>
+                            <p class="text-purple-300 text-sm">Marketing Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-10 fade-in">
+                <p class="text-purple-600 font-semibold mb-2">PRICING</p>
+                <h2 class="text-4xl font-bold mb-4">Affordable <span class="gradient-text">Packages</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Choose the perfect plan for your business needs.</p>
+            </div>
+
+            <!-- Currency Toggle -->
+            <div class="flex justify-center mb-12 fade-in">
+                <div class="bg-white p-1 rounded-full border border-gray-200 inline-flex items-center relative">
+                    <div id="currencyBg" class="absolute left-1 top-1 bottom-1 w-[calc(50%-4px)] bg-purple-600 rounded-full transition-all duration-300"></div>
+                    <button onclick="setCurrency('NGN')" class="relative z-10 px-6 py-2 rounded-full font-medium text-sm transition-colors duration-300 text-white" id="btnNGN">Nigeria (₦)</button>
+                    <button onclick="setCurrency('USD')" class="relative z-10 px-6 py-2 rounded-full font-medium text-sm transition-colors duration-300 text-gray-500" id="btnUSD">International ($)</button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Basic Plan -->
+                <div class="fade-in bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:border-purple-500 transition relative">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Basic Website</h3>
+                    <p class="text-gray-500 text-sm mb-6">Perfect for personal brands & small businesses</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-gray-800 price-display" data-ngn="₦150k" data-usd="$199">₦150k</span>
+                        <span class="text-gray-500">/starting</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-600">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> 5 Page Website</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Mobile Responsive</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Contact Form</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> 1 Month Support</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Basic SEO</li>
+                    </ul>
+                    <a href="https://api.whatsapp.com/send?phone=2348129391626&text=I%20want%20to%20order%20the%20Basic%20Website%20for%20150k%20or%20$199" target="_blank" rel="noopener noreferrer" class="block w-full text-center border-2 border-purple-600 text-purple-600 font-semibold py-3 rounded-full hover:bg-purple-600 hover:text-white transition">Select Plan</a>
+                </div>
+                
+                <!-- Standard Plan -->
+                <div class="fade-in bg-white p-8 rounded-2xl shadow-xl border-2 border-purple-600 transform md:-translate-y-4 relative">
+                    <div class="absolute top-0 right-0 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">POPULAR</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Business Pro</h3>
+                    <p class="text-gray-500 text-sm mb-6">For growing businesses needing more features</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold gradient-text price-display" data-ngn="₦300k" data-usd="$399">₦300k</span>
+                        <span class="text-gray-500">/starting</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-600">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> 10 Page Website</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> CMS Integration</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Advanced SEO</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Speed Optimization</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> 3 Months Support</li>
+                    </ul>
+                    <a href="https://api.whatsapp.com/send?phone=2348129391626&text=I%20want%20to%20order%20the%20Business%20Pro%20Website%20for%20300k%20or%20$399" target="_blank" rel="noopener noreferrer" class="block w-full text-center gradient-bg text-white font-semibold py-3 rounded-full hover:opacity-90 transition">Select Plan</a>
+                </div>
+                
+                <!-- Premium Plan -->
+                <div class="fade-in bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:border-purple-500 transition relative">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">E-Commerce</h3>
+                    <p class="text-gray-500 text-sm mb-6">Full online store with payment integration</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-gray-800 price-display" data-ngn="₦500k" data-usd="$699">₦500k</span>
+                        <span class="text-gray-500">/starting</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-600">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Unlimited Products</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Payment Gateway</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Inventory Management</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> User Dashboard</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> 6 Months Support</li>
+                    </ul>
+                    <a href="https://api.whatsapp.com/send?phone=2348129391626&text=I%20want%20to%20order%20the%20E-Commerce%20Website%20for%20500k%20or%20$699" target="_blank" rel="noopener noreferrer" class="block w-full text-center border-2 border-purple-600 text-purple-600 font-semibold py-3 rounded-full hover:bg-purple-600 hover:text-white transition">Select Plan</a>
+                </div>
+            </div>
+            <p class="text-center text-gray-500 text-sm mt-8"><i class="fas fa-globe mr-1"></i> International payments accepted via Bank Transfer, Crypto, or Payoneer.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-purple-600 font-semibold mb-2">FAQ</p>
+                <h2 class="text-4xl font-bold mb-4">Frequently Asked <span class="gradient-text">Questions</span></h2>
+            </div>
+            
+            <div class="space-y-4 fade-in">
+                <!-- Question 1 -->
+                <div class="faq-item bg-gray-50 rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-lg text-gray-800">How long does it take to build a website?</h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600 mt-4">For a basic website, it typically takes 1-2 weeks. More complex projects like e-commerce stores or custom web applications can take 4-8 weeks depending on the requirements.</p>
+                    </div>
+                </div>
+                
+                <!-- Question 2 -->
+                <div class="faq-item bg-gray-50 rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-lg text-gray-800">Do you require a deposit?</h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600 mt-4">Yes, I require a 60% deposit to start the project. The remaining 40% is paid upon completion and your final approval before the site goes live.</p>
+                    </div>
+                </div>
+                
+                <!-- Question 3 -->
+                <div class="faq-item bg-gray-50 rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-lg text-gray-800">Will my website work on mobile phones?</h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600 mt-4">Absolutely! All websites I design are "responsive", meaning they automatically adjust to look great on smartphones, tablets, and desktop computers.</p>
+                    </div>
+                </div>
+                
+                <!-- Question 4 -->
+                <div class="faq-item bg-gray-50 rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-lg text-gray-800">Do you provide hosting and domain names?</h3>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600 mt-4">I can assist you in purchasing a domain name and hosting, but these are typically paid for directly by the client to the provider. I will guide you through the entire process.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="fade-in">
+                    <p class="text-purple-600 font-semibold mb-2">GET IN TOUCH</p>
+                    <h2 class="text-4xl font-bold mb-6">Let's Start a <span class="gradient-text">Project</span></h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Have a project in mind? Let's discuss how we can work together to bring your ideas to life. I'm always open to new opportunities and challenges.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Email</p>
+                                <a href="mailto:kayodeoluwadarasimijoshua@gmail.com" class="font-semibold hover:text-purple-600 transition">kayodeoluwadarasimijoshua@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                                <i class="fab fa-whatsapp text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">WhatsApp</p>
+                                <a href="https://wa.me/2348129391626" target="_blank" class="font-semibold hover:text-purple-600 transition">+234 8129391626</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Location</p>
+                                <p class="font-semibold">San Francisco, CA</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-purple-600 hover:text-white transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-purple-600 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-purple-600 hover:text-white transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-purple-600 hover:text-white transition">
+                            <i class="fab fa-dribbble"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <form id="contactForm" action="https://formspree.io/f/xzdbrlol" method="POST" class="bg-white p-8 rounded-2xl shadow-sm">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Your Name</label>
+                                <input type="text" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Your Email</label>
+                                <input type="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2">Subject</label>
+                            <input type="text" name="subject" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition" placeholder="Project Inquiry">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea rows="5" name="message" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition resize-none" placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <input type="hidden" name="_subject" value="New Portfolio Contact from Website">
+                        <input type="hidden" name="_next" value="">
+                        <button type="submit" id="submitBtn" class="w-full gradient-bg text-white py-4 rounded-lg font-semibold hover:opacity-90 transition">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                        <p id="formStatus" class="text-center mt-4 hidden"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Modal -->
+    <div id="calculatorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm" style="display: none;">
+        <div class="bg-gray-900 rounded-3xl p-6 shadow-2xl relative max-w-xs w-full mx-4 transform transition-all">
+            <button onclick="closeCalculator()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <h3 class="text-white text-center font-bold text-lg mb-4"><i class="fas fa-calculator mr-2"></i>Calculator</h3>
+            
+            <!-- Calculator Display -->
+            <div class="bg-gray-800 rounded-xl p-4 mb-4">
+                <div id="calcDisplay" class="text-right text-green-400 font-mono text-3xl overflow-hidden">0</div>
+            </div>
+            
+            <!-- Calculator Buttons -->
+            <div class="grid grid-cols-4 gap-2">
+                <button onclick="clearCalc()" class="bg-gray-600 hover:bg-gray-500 text-white rounded-xl p-4 text-lg font-semibold transition">C</button>
+                <button onclick="toggleSign()" class="bg-gray-600 hover:bg-gray-500 text-white rounded-xl p-4 text-lg font-semibold transition">±</button>
+                <button onclick="percentage()" class="bg-gray-600 hover:bg-gray-500 text-white rounded-xl p-4 text-lg font-semibold transition">%</button>
+                <button onclick="setOperator('/')" class="bg-orange-500 hover:bg-orange-400 text-white rounded-xl p-4 text-lg font-semibold transition">÷</button>
+                
+                <button onclick="appendNumber('7')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition">7</button>
+                <button onclick="appendNumber('8')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition">8</button>
+                <button onclick="appendNumber('9')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition">9</button>
+                <button onclick="setOperator('*')" class="bg-orange-500 hover:bg-orange-400 text-white rounded-xl p-4 text-lg font-semibold transition">×</button>
+                
+                <button onclick="appendNumber('4')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition">4</button>
+                <button onclick="appendNumber('5')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition">5</button>
+                <button onclick="appendNumber('6')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition">6</button>
+                <button onclick="setOperator('-')" class="bg-orange-500 hover:bg-orange-400 text-white rounded-xl p-4 text-lg font-semibold transition">−</button>
+                
+                <button onclick="appendNumber('1')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition">1</button>
+                <button onclick="appendNumber('2')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition">2</button>
+                <button onclick="appendNumber('3')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition">3</button>
+                <button onclick="setOperator('+')" class="bg-orange-500 hover:bg-orange-400 text-white rounded-xl p-4 text-lg font-semibold transition">+</button>
+                
+                <button onclick="appendNumber('0')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition col-span-2">0</button>
+                <button onclick="appendNumber('.')" class="bg-gray-700 hover:bg-gray-600 text-white rounded-xl p-4 text-lg font-semibold transition">.</button>
+                <button onclick="calculate()" class="bg-orange-500 hover:bg-orange-400 text-white rounded-xl p-4 text-lg font-semibold transition">=</button>
+            </div>
+            
+            <p class="text-gray-500 text-center text-xs mt-4">Built with JavaScript by Kayode Joshua</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold gradient-text">KJoshua</a>
+                    <p class="text-gray-400 mt-2">Creating digital experiences that matter.</p>
+                </div>
+                <div class="flex gap-8 text-gray-400">
+                    <a href="#about" class="hover:text-white transition">About</a>
+                    <a href="#services" class="hover:text-white transition">Services</a>
+                    <a href="#portfolio" class="hover:text-white transition">Portfolio</a>
+                    <a href="#pricing" class="hover:text-white transition">Pricing</a>
+                    <a href="#contact" class="hover:text-white transition">Contact</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2026 Kayode Joshua. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send?phone=2348129391626&text=Hello,%20I%20want%20to%20make%20an%20enquiry" target="_blank" rel="noopener noreferrer" class="whatsapp-float bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg hover:bg-green-600 transition duration-300">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Kayode Joshua Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+            min-height: 100vh;
+        }
+        
+        .expense-container {
+            background: white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .transaction-item {
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .transaction-item.removing {
+            animation: slideOut 0.3s ease forwards;
+        }
+        
+        @keyframes slideOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(20px); }
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .income-border {
+            border-left: 4px solid #10b981;
+        }
+        
+        .expense-border {
+            border-left: 4px solid #ef4444;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 relative overflow-hidden min-h-screen">
+    <!-- Background Blobs -->
+    <div class="blob w-96 h-96 bg-teal-300 -top-48 -left-48 fixed"></div>
+    <div class="blob w-80 h-80 bg-emerald-300 bottom-20 -right-20 fixed" style="animation-delay: -4s;"></div>
+    
+    <!-- Header -->
+    <header class="w-full max-w-lg mb-8 text-center relative z-10">
+        <a href="index.html" class="inline-flex items-center text-white/80 hover:text-white transition mb-4">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Portfolio
+        </a>
+        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">
+            <i class="fas fa-wallet mr-3"></i>Expense Tracker
+        </h1>
+        <p class="text-white/80">Built with JavaScript by <span class="font-semibold">Kayode Joshua</span></p>
+    </header>
+    
+    <!-- Expense Tracker Container -->
+    <div class="expense-container rounded-3xl p-6 md:p-8 w-full max-w-lg relative z-10">
+        <!-- Balance -->
+        <div class="text-center mb-6">
+            <p class="text-gray-500 text-sm uppercase tracking-wide">Total Balance</p>
+            <h2 id="balance" class="text-4xl font-bold text-gray-800">₦0.00</h2>
+        </div>
+        
+        <!-- Income & Expense Summary -->
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-green-50 rounded-xl p-4 text-center">
+                <p class="text-green-600 text-sm mb-1">Income</p>
+                <p id="income" class="text-xl font-bold text-green-600">+₦0.00</p>
+            </div>
+            <div class="bg-red-50 rounded-xl p-4 text-center">
+                <p class="text-red-600 text-sm mb-1">Expense</p>
+                <p id="expense" class="text-xl font-bold text-red-600">-₦0.00</p>
+            </div>
+        </div>
+        
+        <!-- Add Transaction Form -->
+        <div class="mb-6">
+            <h3 class="font-semibold text-gray-700 mb-3">Add Transaction</h3>
+            <div class="space-y-3">
+                <input 
+                    type="text" 
+                    id="description" 
+                    placeholder="Description (e.g., Salary, Rent)" 
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none transition"
+                >
+                <div class="flex gap-3">
+                    <input 
+                        type="number" 
+                        id="amount" 
+                        placeholder="Amount" 
+                        class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none transition"
+                    >
+                    <select id="category" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none transition">
+                        <option value="food">🍔 Food</option>
+                        <option value="transport">🚗 Transport</option>
+                        <option value="shopping">🛍️ Shopping</option>
+                        <option value="bills">📱 Bills</option>
+                        <option value="entertainment">🎬 Entertainment</option>
+                        <option value="salary">💼 Salary</option>
+                        <option value="freelance">💻 Freelance</option>
+                        <option value="other">📦 Other</option>
+                    </select>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="addTransaction('income')" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-semibold transition">
+                        <i class="fas fa-plus mr-2"></i> Income
+                    </button>
+                    <button onclick="addTransaction('expense')" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-semibold transition">
+                        <i class="fas fa-minus mr-2"></i> Expense
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Transaction History -->
+        <div>
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-semibold text-gray-700">Transaction History</h3>
+                <button onclick="clearAll()" class="text-red-500 hover:text-red-600 text-sm font-medium transition">
+                    <i class="fas fa-trash-alt mr-1"></i> Clear All
+                </button>
+            </div>
+            
+            <!-- Filter -->
+            <div class="flex gap-2 mb-4">
+                <button onclick="setFilter('all')" id="filterAll" class="filter-btn flex-1 py-2 px-4 rounded-lg text-sm font-medium transition bg-emerald-500 text-white">All</button>
+                <button onclick="setFilter('income')" id="filterIncome" class="filter-btn flex-1 py-2 px-4 rounded-lg text-sm font-medium transition bg-gray-200 text-gray-600 hover:bg-gray-300">Income</button>
+                <button onclick="setFilter('expense')" id="filterExpense" class="filter-btn flex-1 py-2 px-4 rounded-lg text-sm font-medium transition bg-gray-200 text-gray-600 hover:bg-gray-300">Expense</button>
+            </div>
+            
+            <!-- Transaction List -->
+            <div id="transactionList" class="space-y-3 max-h-64 overflow-y-auto">
+                <!-- Transactions will be added here -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="emptyState" class="text-center py-8">
+                <i class="fas fa-receipt text-gray-300 text-5xl mb-3"></i>
+                <p class="text-gray-400">No transactions yet</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Features -->
+    <div class="mt-8 max-w-lg w-full relative z-10">
+        <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+                <i class="fas fa-save text-white text-2xl mb-2"></i>
+                <p class="text-white/80 text-xs">Auto Save</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+                <i class="fas fa-filter text-white text-2xl mb-2"></i>
+                <p class="text-white/80 text-xs">Filter</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+                <i class="fas fa-tags text-white text-2xl mb-2"></i>
+                <p class="text-white/80 text-xs">Categories</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-white/60 text-sm relative z-10">
+        <p>© 2026 <a href="index.html" class="text-white hover:underline">Kayode Joshua</a>. All rights reserved.</p>
+        <p class="mt-2">
+            <a href="https://wa.me/2348129391626" target="_blank" class="hover:text-white transition">
+                <i class="fab fa-whatsapp mr-1"></i> Hire me for your project
+            </a>
+        </p>
+    </footer>
+
+    <script>
+        // State
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+        let currentFilter = 'all';
+        
+        // Category Icons
+        const categoryIcons = {
+            food: '🍔',
+            transport: '🚗',
+            shopping: '🛍️',
+            bills: '📱',
+            entertainment: '🎬',
+            salary: '💼',
+            freelance: '💻',
+            other: '📦'
+        };
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+        });
+        
+        // Format Currency
+        function formatCurrency(amount) {
+            return '₦' + Math.abs(amount).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        
+        // Add Transaction
+        function addTransaction(type) {
+            const description = document.getElementById('description').value.trim();
+            const amount = parseFloat(document.getElementById('amount').value);
+            const category = document.getElementById('category').value;
+            
+            if (!description || isNaN(amount) || amount <= 0) {
+                alert('Please enter a valid description and amount');
+                return;
+            }
+            
+            const transaction = {
+                id: Date.now(),
+                description,
+                amount: type === 'income' ? amount : -amount,
+                category,
+                type,
+                date: new Date().toISOString()
+            };
+            
+            transactions.unshift(transaction);
+            saveTransactions();
+            updateUI();
+            
+            // Clear inputs
+            document.getElementById('description').value = '';
+            document.getElementById('amount').value = '';
+        }
+        
+        // Delete Transaction
+        function deleteTransaction(id) {
+            const element = document.querySelector(`[data-id="${id}"]`);
+            element.classList.add('removing');
+            
+            setTimeout(() => {
+                transactions = transactions.filter(t => t.id !== id);
+                saveTransactions();
+                updateUI();
+            }, 300);
+        }
+        
+        // Clear All
+        function clearAll() {
+            if (transactions.length === 0) return;
+            if (confirm('Are you sure you want to delete all transactions?')) {
+                transactions = [];
+                saveTransactions();
+                updateUI();
+            }
+        }
+        
+        // Set Filter
+        function setFilter(filter) {
+            currentFilter = filter;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-600');
+            });
+            
+            const activeBtn = document.getElementById(`filter${filter.charAt(0).toUpperCase() + filter.slice(1)}`);
+            activeBtn.classList.remove('bg-gray-200', 'text-gray-600');
+            activeBtn.classList.add('bg-emerald-500', 'text-white');
+            
+            updateUI();
+        }
+        
+        // Save to Local Storage
+        function saveTransactions() {
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+        }
+        
+        // Update UI
+        function updateUI() {
+            // Calculate totals
+            const income = transactions
+                .filter(t => t.amount > 0)
+                .reduce((sum, t) => sum + t.amount, 0);
+            
+            const expense = transactions
+                .filter(t => t.amount < 0)
+                .reduce((sum, t) => sum + Math.abs(t.amount), 0);
+            
+            const balance = income - expense;
+            
+            // Update summary
+            document.getElementById('balance').textContent = (balance >= 0 ? '' : '-') + formatCurrency(balance);
+            document.getElementById('balance').className = `text-4xl font-bold ${balance >= 0 ? 'text-gray-800' : 'text-red-600'}`;
+            document.getElementById('income').textContent = '+' + formatCurrency(income);
+            document.getElementById('expense').textContent = '-' + formatCurrency(expense);
+            
+            // Filter transactions
+            let filteredTransactions = transactions;
+            if (currentFilter === 'income') {
+                filteredTransactions = transactions.filter(t => t.amount > 0);
+            } else if (currentFilter === 'expense') {
+                filteredTransactions = transactions.filter(t => t.amount < 0);
+            }
+            
+            // Update list
+            const list = document.getElementById('transactionList');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (filteredTransactions.length === 0) {
+                list.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+            } else {
+                list.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                
+                list.innerHTML = filteredTransactions.map(t => {
+                    const isIncome = t.amount > 0;
+                    const date = new Date(t.date).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' });
+                    
+                    return `
+                        <div class="transaction-item ${isIncome ? 'income-border' : 'expense-border'} bg-gray-50 rounded-xl p-4 flex items-center gap-3" data-id="${t.id}">
+                            <div class="w-10 h-10 rounded-full ${isIncome ? 'bg-green-100' : 'bg-red-100'} flex items-center justify-center text-xl">
+                                ${categoryIcons[t.category]}
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-gray-800">${escapeHtml(t.description)}</p>
+                                <p class="text-gray-400 text-xs">${date} • ${t.category}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="${isIncome ? 'text-green-600' : 'text-red-600'} font-bold">
+                                    ${isIncome ? '+' : '-'}${formatCurrency(t.amount)}
+                                </p>
+                            </div>
+                            <button onclick="deleteTransaction(${t.id})" class="text-gray-400 hover:text-red-500 transition">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+        
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

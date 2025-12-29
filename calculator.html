@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator App | Kayode Joshua Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .calculator {
+            background: linear-gradient(145deg, #2d2d44 0%, #1a1a2e 100%);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                        0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .calc-btn {
+            transition: all 0.15s ease;
+        }
+        
+        .calc-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+        
+        .calc-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .display {
+            background: linear-gradient(145deg, #1a1a2e 0%, #0f0f1a 100%);
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .history-item {
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <!-- Background Blobs -->
+    <div class="blob w-96 h-96 bg-purple-600 -top-48 -left-48 fixed"></div>
+    <div class="blob w-80 h-80 bg-blue-600 bottom-20 -right-20 fixed" style="animation-delay: -4s;"></div>
+    <div class="blob w-64 h-64 bg-pink-600 top-1/2 left-1/4 fixed" style="animation-delay: -2s;"></div>
+    
+    <!-- Header -->
+    <header class="w-full max-w-md mb-8 text-center relative z-10">
+        <a href="index.html" class="inline-flex items-center text-gray-400 hover:text-white transition mb-4">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Portfolio
+        </a>
+        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">
+            <i class="fas fa-calculator gradient-text mr-3"></i>Calculator App
+        </h1>
+        <p class="text-gray-400">Built with JavaScript by <span class="gradient-text font-semibold">Kayode Joshua</span></p>
+    </header>
+    
+    <!-- Calculator -->
+    <div class="calculator rounded-3xl p-6 w-full max-w-sm relative z-10">
+        <!-- Display -->
+        <div class="display rounded-2xl p-4 mb-6">
+            <div id="history" class="text-gray-500 text-right text-sm h-6 overflow-hidden"></div>
+            <div id="display" class="text-right text-white font-mono text-4xl md:text-5xl overflow-hidden">0</div>
+        </div>
+        
+        <!-- Buttons -->
+        <div class="grid grid-cols-4 gap-3">
+            <!-- Row 1 -->
+            <button onclick="clearAll()" class="calc-btn bg-gray-600 hover:bg-gray-500 text-white rounded-2xl p-4 text-xl font-semibold">AC</button>
+            <button onclick="backspace()" class="calc-btn bg-red-500 hover:bg-red-400 text-white rounded-2xl p-4 text-xl font-semibold"><i class="fas fa-delete-left"></i></button>
+            <button onclick="percentage()" class="calc-btn bg-gray-600 hover:bg-gray-500 text-white rounded-2xl p-4 text-xl font-semibold">%</button>
+            <button onclick="setOperator('/')" class="calc-btn bg-orange-500 hover:bg-orange-400 text-white rounded-2xl p-4 text-xl font-semibold">÷</button>
+            
+            <!-- Row 2 -->
+            <button onclick="appendNumber('7')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">7</button>
+            <button onclick="appendNumber('8')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">8</button>
+            <button onclick="appendNumber('9')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">9</button>
+            <button onclick="setOperator('*')" class="calc-btn bg-orange-500 hover:bg-orange-400 text-white rounded-2xl p-4 text-xl font-semibold">×</button>
+            
+            <!-- Row 3 -->
+            <button onclick="appendNumber('4')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">4</button>
+            <button onclick="appendNumber('5')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">5</button>
+            <button onclick="appendNumber('6')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">6</button>
+            <button onclick="setOperator('-')" class="calc-btn bg-orange-500 hover:bg-orange-400 text-white rounded-2xl p-4 text-xl font-semibold">−</button>
+            
+            <!-- Row 4 -->
+            <button onclick="appendNumber('1')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">1</button>
+            <button onclick="appendNumber('2')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">2</button>
+            <button onclick="appendNumber('3')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">3</button>
+            <button onclick="setOperator('+')" class="calc-btn bg-orange-500 hover:bg-orange-400 text-white rounded-2xl p-4 text-xl font-semibold">+</button>
+            
+            <!-- Row 5 -->
+            <button onclick="toggleSign()" class="calc-btn bg-gray-600 hover:bg-gray-500 text-white rounded-2xl p-4 text-xl font-semibold">±</button>
+            <button onclick="appendNumber('0')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">0</button>
+            <button onclick="appendNumber('.')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-white rounded-2xl p-4 text-xl font-semibold">.</button>
+            <button onclick="calculate()" class="calc-btn gradient-bg hover:opacity-90 text-white rounded-2xl p-4 text-xl font-semibold">=</button>
+        </div>
+        
+        <!-- Keyboard hint -->
+        <div class="mt-6 text-center text-gray-500 text-sm">
+            <i class="fas fa-keyboard mr-2"></i> You can also use your keyboard!
+        </div>
+    </div>
+    
+    <!-- Features -->
+    <div class="mt-8 max-w-md w-full relative z-10">
+        <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="bg-white/5 backdrop-blur rounded-xl p-4">
+                <i class="fas fa-keyboard text-purple-400 text-2xl mb-2"></i>
+                <p class="text-gray-400 text-xs">Keyboard Support</p>
+            </div>
+            <div class="bg-white/5 backdrop-blur rounded-xl p-4">
+                <i class="fas fa-history text-blue-400 text-2xl mb-2"></i>
+                <p class="text-gray-400 text-xs">Calculation History</p>
+            </div>
+            <div class="bg-white/5 backdrop-blur rounded-xl p-4">
+                <i class="fas fa-mobile-alt text-pink-400 text-2xl mb-2"></i>
+                <p class="text-gray-400 text-xs">Responsive Design</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-gray-500 text-sm relative z-10">
+        <p>© 2026 <a href="index.html" class="gradient-text hover:underline">Kayode Joshua</a>. All rights reserved.</p>
+        <p class="mt-2">
+            <a href="https://wa.me/2348129391626" target="_blank" class="hover:text-white transition">
+                <i class="fab fa-whatsapp mr-1"></i> Hire me for your project
+            </a>
+        </p>
+    </footer>
+
+    <script>
+        // Calculator State
+        let currentValue = '0';
+        let previousValue = '';
+        let operator = null;
+        let shouldResetScreen = false;
+        let history = '';
+        
+        // Update Display
+        function updateDisplay() {
+            const display = document.getElementById('display');
+            const historyDisplay = document.getElementById('history');
+            
+            // Format number with commas for display
+            let displayValue = currentValue;
+            if (!isNaN(parseFloat(currentValue)) && currentValue !== 'Error') {
+                const parts = currentValue.split('.');
+                parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                displayValue = parts.join('.');
+            }
+            
+            // Adjust font size for long numbers
+            if (displayValue.length > 12) {
+                display.classList.remove('text-4xl', 'md:text-5xl');
+                display.classList.add('text-2xl', 'md:text-3xl');
+            } else if (displayValue.length > 8) {
+                display.classList.remove('text-4xl', 'md:text-5xl', 'text-2xl', 'md:text-3xl');
+                display.classList.add('text-3xl', 'md:text-4xl');
+            } else {
+                display.classList.remove('text-2xl', 'md:text-3xl', 'text-3xl', 'md:text-4xl');
+                display.classList.add('text-4xl', 'md:text-5xl');
+            }
+            
+            display.textContent = displayValue;
+            historyDisplay.textContent = history;
+        }
+        
+        // Append Number
+        function appendNumber(num) {
+            if (currentValue === 'Error') clearAll();
+            
+            if (shouldResetScreen) {
+                currentValue = '';
+                shouldResetScreen = false;
+            }
+            
+            // Prevent multiple decimals
+            if (num === '.' && currentValue.includes('.')) return;
+            
+            // Prevent leading zeros
+            if (currentValue === '0' && num !== '.') {
+                currentValue = num;
+            } else {
+                // Limit to 15 digits
+                if (currentValue.replace('.', '').length >= 15) return;
+                currentValue += num;
+            }
+            
+            updateDisplay();
+        }
+        
+        // Set Operator
+        function setOperator(op) {
+            if (currentValue === 'Error') return;
+            
+            if (operator !== null && !shouldResetScreen) {
+                calculate();
+            }
+            
+            previousValue = currentValue;
+            operator = op;
+            
+            // Build history string
+            const opSymbol = op === '*' ? '×' : op === '/' ? '÷' : op === '-' ? '−' : op;
+            history = `${formatNumber(previousValue)} ${opSymbol}`;
+            
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+        
+        // Calculate Result
+        function calculate() {
+            if (operator === null || shouldResetScreen) return;
+            
+            const prev = parseFloat(previousValue);
+            const current = parseFloat(currentValue);
+            let result;
+            
+            switch (operator) {
+                case '+':
+                    result = prev + current;
+                    break;
+                case '-':
+                    result = prev - current;
+                    break;
+                case '*':
+                    result = prev * current;
+                    break;
+                case '/':
+                    if (current === 0) {
+                        currentValue = 'Error';
+                        history = 'Cannot divide by zero';
+                        operator = null;
+                        shouldResetScreen = true;
+                        updateDisplay();
+                        return;
+                    }
+                    result = prev / current;
+                    break;
+                default:
+                    return;
+            }
+            
+            // Format result
+            if (result.toString().includes('.') && result.toString().split('.')[1].length > 10) {
+                result = parseFloat(result.toFixed(10));
+            }
+            
+            // Update history to show full calculation
+            const opSymbol = operator === '*' ? '×' : operator === '/' ? '÷' : operator === '-' ? '−' : operator;
+            history = `${formatNumber(previousValue)} ${opSymbol} ${formatNumber(currentValue)} =`;
+            
+            currentValue = result.toString();
+            operator = null;
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+        
+        // Clear All
+        function clearAll() {
+            currentValue = '0';
+            previousValue = '';
+            operator = null;
+            shouldResetScreen = false;
+            history = '';
+            updateDisplay();
+        }
+        
+        // Toggle Sign
+        function toggleSign() {
+            if (currentValue === 'Error' || currentValue === '0') return;
+            currentValue = (parseFloat(currentValue) * -1).toString();
+            updateDisplay();
+        }
+        
+        // Percentage
+        function percentage() {
+            if (currentValue === 'Error') return;
+            currentValue = (parseFloat(currentValue) / 100).toString();
+            updateDisplay();
+        }
+        
+        // Format number for history
+        function formatNumber(num) {
+            const n = parseFloat(num);
+            if (isNaN(n)) return num;
+            return n.toLocaleString('en-US', { maximumFractionDigits: 10 });
+        }
+        
+        // Backspace
+        function backspace() {
+            if (shouldResetScreen || currentValue === 'Error') {
+                clearAll();
+                return;
+            }
+            currentValue = currentValue.slice(0, -1) || '0';
+            updateDisplay();
+        }
+        
+        // Keyboard Support
+        document.addEventListener('keydown', (e) => {
+            e.preventDefault();
+            
+            if (e.key >= '0' && e.key <= '9') appendNumber(e.key);
+            if (e.key === '.') appendNumber('.');
+            if (e.key === '+') setOperator('+');
+            if (e.key === '-') setOperator('-');
+            if (e.key === '*') setOperator('*');
+            if (e.key === '/') setOperator('/');
+            if (e.key === 'Enter' || e.key === '=') calculate();
+            if (e.key === 'Escape' || e.key === 'c' || e.key === 'C') clearAll();
+            if (e.key === 'Backspace') backspace();
+            if (e.key === '%') percentage();
+        });
+        
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
